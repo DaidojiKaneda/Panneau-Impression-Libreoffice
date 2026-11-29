@@ -76,10 +76,10 @@ The **Updates** button at the top of the panel also looks for new versions and o
 |---|---|---|
 | Ubuntu 24.04 | 24.2 | Version 1.3.0, in the three languages: installation, menus, buttons, preview and apply to sheet (automated test, without a physical printer) |
 | Fedora Linux (KDE) | 26.2 | Version 1.2.0 of the original extension: preview, printing, apply to sheet and updates |
-| Windows | — | Not tested yet |
+| Windows | — | Version 1.3.0: works (tested by the maintainer) |
 | macOS | — | Not tested yet |
 
-If you use it on Windows or macOS, please report the result in [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
+If you use it on macOS, please report the result in [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
 
 ## Adding a language
 
