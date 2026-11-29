@@ -7,7 +7,7 @@
 
   "extension.name": "Calc Print Panel",
   "extension.description": "Excel-style print panel for LibreOffice Calc, with a live preview, and a button that fits all columns to the page width.",
-  "extension.publisher": "Panneau-Impression-Libreoffice on GitHub",
+  "extension.publisher": "PainelImpressaoCalc on GitHub",
   "menu.open_panel": "Print Panel...",
   "toolbar.open_panel": "Print Panel",
   "menu.fit_columns": "Fit Columns to Page Width",

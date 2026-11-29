@@ -7,7 +7,7 @@
 
   "extension.name": "Panneau d'impression de Calc",
   "extension.description": "Panneau d'impression façon Excel pour LibreOffice Calc, avec un aperçu en direct, et un bouton qui ajuste toutes les colonnes à la largeur de la page.",
-  "extension.publisher": "Panneau-Impression-Libreoffice sur GitHub",
+  "extension.publisher": "PainelImpressaoCalc sur GitHub",
   "menu.open_panel": "Panneau d'impression...",
   "toolbar.open_panel": "Panneau d'impression",
   "menu.fit_columns": "Ajuster les colonnes à la largeur de la page",

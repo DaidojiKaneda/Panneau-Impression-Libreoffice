@@ -7,7 +7,7 @@
 
   "extension.name": "Painel de impressão do Calc",
   "extension.description": "Painel de impressão no estilo do Excel para o LibreOffice Calc, com prévia em tempo real, e um botão para ajustar todas as colunas à largura da página.",
-  "extension.publisher": "Panneau-Impression-Libreoffice no GitHub",
+  "extension.publisher": "PainelImpressaoCalc no GitHub",
   "menu.open_panel": "Painel de impressão...",
   "toolbar.open_panel": "Painel de impressão",
   "menu.fit_columns": "Ajustar colunas à largura da página",

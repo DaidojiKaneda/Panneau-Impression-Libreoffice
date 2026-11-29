@@ -20,7 +20,7 @@ The preview is made from a hidden copy of the spreadsheet. The original file is 
 
 ## Download and install
 
-1. Download **CalcPrintPanel.oxt** from the [latest release](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/releases/latest).
+1. Download **PainelImpressaoCalc.oxt** from the [latest release](https://github.com/edufigueiroa/PainelImpressaoCalc/releases/latest).
 2. In LibreOffice, open **Tools > Extensions** (called **Extension Manager** in older versions), click **Add** and choose the file.
 3. Close and reopen LibreOffice.
 
@@ -29,8 +29,6 @@ The two buttons appear in Calc's standard toolbar, right after the print preview
 ![Print Panel and Fit Columns to Page Width buttons in the Calc toolbar](docs/toolbar.png)
 
 The panel is also in the **File > Print Panel...** menu, and the fitting command in **File > Fit Columns to Page Width**.
-
-> If the original Brazilian extension (*Painel de impressão do Calc*, `edufigueiroa/PainelImpressaoCalc`) is installed, remove it first in **Tools > Extensions**; otherwise its buttons will show twice.
 
 ### Requirements
 
@@ -70,16 +68,18 @@ When a new version comes out:
 
 The **Updates** button at the top of the panel also looks for new versions and opens the extensions window when there is one.
 
+> Version 1.1.2 or older must be downloaded and installed once with the **Add** button. From 1.1.3 on, updates appear in the Extension Manager.
+
 ## Tested compatibility
 
 | System | LibreOffice | Status |
 |---|---|---|
 | Ubuntu 24.04 | 24.2 | Version 1.3.0, in the three languages: installation, menus, buttons, preview and apply to sheet (automated test, without a physical printer) |
-| Fedora Linux (KDE) | 26.2 | Version 1.2.0 of the original extension: preview, printing, apply to sheet and updates |
-| Windows | — | Version 1.3.0: works (tested by the maintainer) |
+| Fedora Linux (KDE) | 26.2 | Version 1.2.0: preview, printing, apply to sheet and updates |
+| Windows | — | Version 1.3.0: works (tested by DaidojiKaneda) |
 | macOS | — | Not tested yet |
 
-If you use it on macOS, please report the result in [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
+If you use it on macOS, please report the result in [Issues](https://github.com/edufigueiroa/PainelImpressaoCalc/issues).
 
 ## Adding a language
 
@@ -103,7 +103,7 @@ templates/
   Addons.xcu                          File menu and Calc toolbar buttons
   description.xml                     extension name, version and update address
   update.xml                          latest version, read by the Extension Manager
-build.py                              checks the translations and builds dist/CalcPrintPanel.oxt
+build.py                              checks the translations and builds dist/PainelImpressaoCalc.oxt
 check_translations.py                 translation checks (also run by build.py)
 tests/                                unit tests: python3 -m unittest discover -s tests
 install.sh                            builds and installs into LibreOffice (Linux and macOS, LibreOffice closed)
@@ -124,11 +124,11 @@ To release a new version:
 ```sh
 python3 build.py
 git commit -am "Version X.Y.Z" && git push
-gh release create vX.Y.Z dist/CalcPrintPanel.oxt --title "vX.Y.Z" --notes "..."
+gh release create vX.Y.Z dist/PainelImpressaoCalc.oxt --title "vX.Y.Z" --notes "..."
 ```
 
 `update.xml` must be on GitHub before the release, because it is what tells LibreOffice about the new version. GitHub may take a few minutes to show it.
 
 ## Credits
 
-This project is a multilingual fork of [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc) by edufigueiroa, the original Brazilian Portuguese extension. Version 1.3.0 is the first multilingual version, based on the original 1.2.0.
+Created by edufigueiroa. English and French translations and the translation system (version 1.3.0, the first multilingual version): DaidojiKaneda.

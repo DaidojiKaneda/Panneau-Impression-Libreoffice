@@ -20,7 +20,7 @@ A prévia é gerada a partir de uma cópia oculta da planilha. O arquivo origina
 
 ## Baixar e instalar
 
-1. Baixe o arquivo **CalcPrintPanel.oxt** na [última versão](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/releases/latest).
+1. Baixe o arquivo **PainelImpressaoCalc.oxt** na [última versão](https://github.com/edufigueiroa/PainelImpressaoCalc/releases/latest).
 2. No LibreOffice, abra **Ferramentas > Extensões** (**Gerenciador de extensões** nas versões mais antigas), clique em **Adicionar** e escolha o arquivo.
 3. Feche e abra o LibreOffice de novo.
 
@@ -29,8 +29,6 @@ Os dois botões aparecem na barra padrão do Calc, logo depois do botão de visu
 ![Botões Painel de impressão e Ajustar colunas à largura na barra do Calc](docs/toolbar.png)
 
 O painel também fica no menu **Arquivo > Painel de impressão...**, e o ajuste em **Arquivo > Ajustar colunas à largura da página**.
-
-> Se a extensão original (*Painel de impressão do Calc*, `edufigueiroa/PainelImpressaoCalc`) estiver instalada, remova-a antes em **Ferramentas > Extensões**; senão os botões aparecem duas vezes.
 
 ### Requisitos
 
@@ -70,16 +68,18 @@ Quando sair uma versão nova:
 
 O botão **Atualizações**, no alto do painel, também procura versões novas e abre a janela de extensões quando há uma.
 
+> Quem tem a versão 1.1.2 ou anterior precisa baixar e instalar a versão nova uma vez pelo botão **Adicionar**. A partir da 1.1.3, as atualizações aparecem no Gerenciador de extensões.
+
 ## Compatibilidade testada
 
 | Sistema | LibreOffice | Situação |
 |---|---|---|
 | Ubuntu 24.04 | 24.2 | Versão 1.3.0, nos três idiomas: instalação, menus, botões, prévia e aplicar na planilha (teste automático, sem impressora física) |
-| Fedora Linux (KDE) | 26.2 | Versão 1.2.0 da extensão original: prévia, impressão, aplicar na planilha e atualizações |
-| Windows | — | Versão 1.3.0: funciona (testado pelo mantenedor) |
+| Fedora Linux (KDE) | 26.2 | Versão 1.2.0: prévia, impressão, aplicar na planilha e atualizações |
+| Windows | — | Versão 1.3.0: funciona (testado por DaidojiKaneda) |
 | macOS | — | Ainda não testado |
 
-Se usar no macOS, conte o resultado em [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
+Se usar no macOS, conte o resultado em [Issues](https://github.com/edufigueiroa/PainelImpressaoCalc/issues).
 
 ## Adicionar um idioma
 
@@ -103,7 +103,7 @@ templates/
   Addons.xcu                          menu Arquivo e botões da barra do Calc
   description.xml                     nome, versão e endereço das atualizações
   update.xml                          versão mais nova, lida pelo Gerenciador de extensões
-build.py                              confere as traduções e gera dist/CalcPrintPanel.oxt
+build.py                              confere as traduções e gera dist/PainelImpressaoCalc.oxt
 check_translations.py                 conferência das traduções (também roda no build.py)
 tests/                                testes: python3 -m unittest discover -s tests
 install.sh                            gera e instala no LibreOffice (Linux e macOS, com o LibreOffice fechado)
@@ -124,11 +124,11 @@ Para lançar uma versão nova:
 ```sh
 python3 build.py
 git commit -am "Versão X.Y.Z" && git push
-gh release create vX.Y.Z dist/CalcPrintPanel.oxt --title "vX.Y.Z" --notes "..."
+gh release create vX.Y.Z dist/PainelImpressaoCalc.oxt --title "vX.Y.Z" --notes "..."
 ```
 
 O `update.xml` precisa estar no GitHub antes da release, porque é ele que avisa o LibreOffice. O GitHub pode levar alguns minutos para mostrar a versão nova.
 
 ## Créditos
 
-Este projeto é um fork multilíngue do [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc), de edufigueiroa, a extensão original em português do Brasil. A versão 1.3.0 é a primeira versão multilíngue, baseada na 1.2.0 original.
+Criado por edufigueiroa. Traduções para inglês e francês e sistema de tradução (versão 1.3.0, a primeira versão multilíngue): DaidojiKaneda.

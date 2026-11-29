@@ -3,6 +3,6 @@
   <identifier value="{{extension_id}}"/>
   <version value="{{version}}"/>
   <update-download>
-    <src xlink:href="https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/releases/download/v{{version}}/CalcPrintPanel.oxt"/>
+    <src xlink:href="https://github.com/edufigueiroa/PainelImpressaoCalc/releases/download/v{{version}}/PainelImpressaoCalc.oxt"/>
   </update-download>
 </description>

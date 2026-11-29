@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Builds dist/CalcPrintPanel.oxt.
+"""Builds dist/PainelImpressaoCalc.oxt.
 
 - checks the translation files (check_translations.py) and stops on errors;
 - draws the toolbar icons;
@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SOURCE = ROOT / "extension"
 TEMPLATES = ROOT / "templates"
 I18N = SOURCE / "i18n"
-OUTPUT = ROOT / "dist" / "CalcPrintPanel.oxt"
+OUTPUT = ROOT / "dist" / "PainelImpressaoCalc.oxt"
 DEFAULT_LANGUAGE = "en"      # used for texts without a language and listed first
 INK = (37, 99, 235, 255)
 PAPER = (255, 255, 255, 255)
@@ -77,7 +77,7 @@ def fill(template, values, languages):
             return "\n".join(f'    <name lang="{code}">{escape(text(languages, code, key))}</name>'
                              for code in languages)
         if kind == "publisher":
-            url = "https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice"
+            url = "https://github.com/edufigueiroa/PainelImpressaoCalc"
             return "\n".join(f'    <name xlink:href="{url}" lang="{code}">{escape(text(languages, code, key))}</name>'
                              for code in languages)
         # Addons.xcu: LibreOffice falls back to en-US when the UI language has no text.

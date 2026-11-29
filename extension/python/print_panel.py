@@ -21,8 +21,8 @@ from com.sun.star.document import XDocumentEventListener
 import print_panel_i18n  # python/pythonpath/print_panel_i18n.py
 
 VERSION = "1.3.0"
-EXTENSION_ID = "io.github.daidojikaneda.calcprintpanel"
-UPDATE_FEED = "https://raw.githubusercontent.com/DaidojiKaneda/Panneau-Impression-Libreoffice/main/update.xml"
+EXTENSION_ID = "local.painelimpressao.calc"
+UPDATE_FEED = "https://raw.githubusercontent.com/edufigueiroa/PainelImpressaoCalc/main/update.xml"
 
 _tr = None                    # Translator for the LibreOffice UI language, loaded on first use
 

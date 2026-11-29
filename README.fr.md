@@ -20,7 +20,7 @@ L'aperçu est généré à partir d'une copie cachée du classeur. Le fichier d'
 
 ## Télécharger et installer
 
-1. Téléchargez le fichier **CalcPrintPanel.oxt** depuis la [dernière version](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/releases/latest).
+1. Téléchargez le fichier **PainelImpressaoCalc.oxt** depuis la [dernière version](https://github.com/edufigueiroa/PainelImpressaoCalc/releases/latest).
 2. Dans LibreOffice, ouvrez **Outils > Extensions** (**Gestionnaire des extensions** dans les versions plus anciennes), cliquez sur **Ajouter** et choisissez le fichier.
 3. Fermez puis rouvrez LibreOffice.
 
@@ -29,8 +29,6 @@ Les deux boutons apparaissent dans la barre standard de Calc, juste après le bo
 ![Boutons Panneau d'impression et Ajuster les colonnes à la largeur de la page dans la barre de Calc](docs/toolbar.png)
 
 Le panneau est aussi dans le menu **Fichier > Panneau d'impression...**, et l'ajustement dans **Fichier > Ajuster les colonnes à la largeur de la page**.
-
-> Si l'extension brésilienne d'origine (*Painel de impressão do Calc*, `edufigueiroa/PainelImpressaoCalc`) est installée, supprimez-la d'abord dans **Outils > Extensions** ; sinon ses boutons apparaîtront en double.
 
 ### Configuration requise
 
@@ -70,16 +68,18 @@ Quand une nouvelle version sort :
 
 Le bouton **Mises à jour**, en haut du panneau, recherche aussi les nouvelles versions et ouvre la fenêtre des extensions quand il y en a une.
 
+> La version 1.1.2 ou antérieure doit être téléchargée et installée une fois avec le bouton **Ajouter**. À partir de la 1.1.3, les mises à jour apparaissent dans le gestionnaire d'extensions.
+
 ## Compatibilité testée
 
 | Système | LibreOffice | État |
 |---|---|---|
 | Ubuntu 24.04 | 24.2 | Version 1.3.0, dans les trois langues : installation, menus, boutons, aperçu et application à la feuille (test automatisé, sans imprimante physique) |
-| Fedora Linux (KDE) | 26.2 | Version 1.2.0 de l'extension d'origine : aperçu, impression, application à la feuille et mises à jour |
-| Windows | — | Version 1.3.0 : fonctionne (testé par le mainteneur) |
+| Fedora Linux (KDE) | 26.2 | Version 1.2.0 : aperçu, impression, application à la feuille et mises à jour |
+| Windows | — | Version 1.3.0 : fonctionne (testé par DaidojiKaneda) |
 | macOS | — | Pas encore testé |
 
-Si vous l'utilisez sous macOS, racontez le résultat dans les [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
+Si vous l'utilisez sous macOS, racontez le résultat dans les [Issues](https://github.com/edufigueiroa/PainelImpressaoCalc/issues).
 
 ## Ajouter une langue
 
@@ -103,7 +103,7 @@ templates/
   Addons.xcu                          menu Fichier et boutons de la barre de Calc
   description.xml                     nom, version et adresse des mises à jour
   update.xml                          dernière version, lue par le gestionnaire d'extensions
-build.py                              vérifie les traductions et génère dist/CalcPrintPanel.oxt
+build.py                              vérifie les traductions et génère dist/PainelImpressaoCalc.oxt
 check_translations.py                 contrôle des traductions (aussi lancé par build.py)
 tests/                                tests unitaires : python3 -m unittest discover -s tests
 install.sh                            génère et installe dans LibreOffice (Linux et macOS, LibreOffice fermé)
@@ -124,11 +124,11 @@ Pour publier une nouvelle version :
 ```sh
 python3 build.py
 git commit -am "Version X.Y.Z" && git push
-gh release create vX.Y.Z dist/CalcPrintPanel.oxt --title "vX.Y.Z" --notes "..."
+gh release create vX.Y.Z dist/PainelImpressaoCalc.oxt --title "vX.Y.Z" --notes "..."
 ```
 
 `update.xml` doit être sur GitHub avant la publication, car c'est lui qui prévient LibreOffice. GitHub peut mettre quelques minutes à afficher la nouvelle version.
 
 ## Crédits
 
-Ce projet est un fork multilingue de [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc) d'edufigueiroa, l'extension d'origine en portugais du Brésil. La version 1.3.0 est la première version multilingue, basée sur la 1.2.0 d'origine.
+Créé par edufigueiroa. Traductions anglaise et française et système de traduction (version 1.3.0, la première version multilingue) : DaidojiKaneda.

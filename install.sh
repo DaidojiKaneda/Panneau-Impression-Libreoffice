@@ -14,7 +14,7 @@ UNOPKG=$(command -v unopkg || true)
 [ -z "$UNOPKG" ] && { echo "unopkg not found. Install LibreOffice." >&2; exit 1; }
 
 python3 build.py
-"$UNOPKG" remove io.github.daidojikaneda.calcprintpanel >/dev/null 2>&1 || true
-"$UNOPKG" remove local.painelimpressao.calc >/dev/null 2>&1 || true   # original extension: its buttons would show twice
-"$UNOPKG" add dist/CalcPrintPanel.oxt
+"$UNOPKG" remove local.painelimpressao.calc >/dev/null 2>&1 || true
+"$UNOPKG" add dist/PainelImpressaoCalc.oxt
+rm -rf "$HOME/.local/share/painel-impressao-calc"   # old panel (up to 1.1.x), no longer used
 echo "Installed. Open Calc."
