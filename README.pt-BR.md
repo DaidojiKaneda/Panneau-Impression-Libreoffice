@@ -74,7 +74,7 @@ O botão **Atualizações**, no alto do painel, também procura versões novas e
 
 | Sistema | LibreOffice | Situação |
 |---|---|---|
-| Ubuntu 24.04 | 24.2 | Versão 1.2.1, nos três idiomas: instalação, menus, botões, prévia e aplicar na planilha (teste automático, sem impressora física) |
+| Ubuntu 24.04 | 24.2 | Versão 1.3.0, nos três idiomas: instalação, menus, botões, prévia e aplicar na planilha (teste automático, sem impressora física) |
 | Fedora Linux (KDE) | 26.2 | Versão 1.2.0 da extensão original: prévia, impressão, aplicar na planilha e atualizações |
 | Windows | — | Ainda não testado |
 | macOS | — | Ainda não testado |
@@ -131,4 +131,4 @@ O `update.xml` precisa estar no GitHub antes da release, porque é ele que avisa
 
 ## Créditos
 
-Este projeto é um fork multilíngue do [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc), de edufigueiroa, a extensão original em português do Brasil.
+Este projeto é um fork multilíngue do [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc), de edufigueiroa, a extensão original em português do Brasil. A versão 1.3.0 é a primeira versão multilíngue, baseada na 1.2.0 original.

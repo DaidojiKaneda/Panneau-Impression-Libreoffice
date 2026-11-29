@@ -74,7 +74,7 @@ The **Updates** button at the top of the panel also looks for new versions and o
 
 | System | LibreOffice | Status |
 |---|---|---|
-| Ubuntu 24.04 | 24.2 | Version 1.2.1, in the three languages: installation, menus, buttons, preview and apply to sheet (automated test, without a physical printer) |
+| Ubuntu 24.04 | 24.2 | Version 1.3.0, in the three languages: installation, menus, buttons, preview and apply to sheet (automated test, without a physical printer) |
 | Fedora Linux (KDE) | 26.2 | Version 1.2.0 of the original extension: preview, printing, apply to sheet and updates |
 | Windows | — | Not tested yet |
 | macOS | — | Not tested yet |
@@ -131,4 +131,4 @@ gh release create vX.Y.Z dist/CalcPrintPanel.oxt --title "vX.Y.Z" --notes "..."
 
 ## Credits
 
-This project is a multilingual fork of [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc) by edufigueiroa, the original Brazilian Portuguese extension.
+This project is a multilingual fork of [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc) by edufigueiroa, the original Brazilian Portuguese extension. Version 1.3.0 is the first multilingual version, based on the original 1.2.0.
