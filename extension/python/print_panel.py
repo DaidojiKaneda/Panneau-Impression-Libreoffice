@@ -511,7 +511,7 @@ class Panel:
         button("prev", "<", "prev", HelpText=t("tooltip.prev"))
         label("page_label", t("status.page", page=0, total=0), align=1)
         button("next", ">", "next", HelpText=t("tooltip.next"))
-        label("status", t("status.opening"), align=1)
+        label("status", t("status.opening"))  # left-aligned: long messages keep their start
         button("reload", t("button.reload"), "reload", HelpText=t("tooltip.reload"))
         button("close", t("button.close"), "close")
 
@@ -642,7 +642,9 @@ class Panel:
         self.model.getByName(name).State = 1 if on else 0
 
     def set_status(self, text):
-        self.model.getByName("status").Label = text
+        status = self.model.getByName("status")
+        status.Label = text
+        status.HelpText = text  # the full message, when it is too long for the bar
 
     def enable(self, on):
         for name in ("printer", "scope", "page_from", "page_to", "sides", "collate", "orientation", "paper",
