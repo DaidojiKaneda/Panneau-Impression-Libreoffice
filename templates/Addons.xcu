@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Template: build.py replaces each double-braced text key with the text in every language of extension/i18n/. -->
 <oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Addons" oor:package="org.openoffice.Office">
   <node oor:name="AddonUI">
     <node oor:name="OfficeMenuBarMerging">
@@ -11,13 +12,13 @@
           <node oor:name="MenuItems">
             <node oor:name="A1" oor:op="replace">
               <prop oor:name="URL"><value>vnd.sun.star.script:CalcPrintPanel.oxt|python|print_panel.py$open_panel?language=Python&amp;location=user:uno_packages</value></prop>
-              <prop oor:name="Title" oor:type="xs:string"><value>Painel de impressão...</value></prop>
+              <prop oor:name="Title" oor:type="xs:string">{{menu.open_panel}}</prop>
               <prop oor:name="Target"><value>_self</value></prop>
               <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
             </node>
             <node oor:name="A2" oor:op="replace">
               <prop oor:name="URL"><value>vnd.sun.star.script:CalcPrintPanel.oxt|python|print_panel.py$fit_columns_to_width?language=Python&amp;location=user:uno_packages</value></prop>
-              <prop oor:name="Title" oor:type="xs:string"><value>Ajustar colunas à largura da página</value></prop>
+              <prop oor:name="Title" oor:type="xs:string">{{menu.fit_columns}}</prop>
               <prop oor:name="Target"><value>_self</value></prop>
               <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
             </node>
@@ -36,13 +37,13 @@
           <node oor:name="ToolBarItems">
             <node oor:name="B1" oor:op="replace">
               <prop oor:name="URL"><value>vnd.sun.star.script:CalcPrintPanel.oxt|python|print_panel.py$open_panel?language=Python&amp;location=user:uno_packages</value></prop>
-              <prop oor:name="Title" oor:type="xs:string"><value>Painel de impressão</value></prop>
+              <prop oor:name="Title" oor:type="xs:string">{{toolbar.open_panel}}</prop>
               <prop oor:name="Target"><value>_self</value></prop>
               <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
             </node>
             <node oor:name="B2" oor:op="replace">
               <prop oor:name="URL"><value>vnd.sun.star.script:CalcPrintPanel.oxt|python|print_panel.py$fit_columns_to_width?language=Python&amp;location=user:uno_packages</value></prop>
-              <prop oor:name="Title" oor:type="xs:string"><value>Ajustar colunas à largura da página</value></prop>
+              <prop oor:name="Title" oor:type="xs:string">{{menu.fit_columns}}</prop>
               <prop oor:name="Target"><value>_self</value></prop>
               <prop oor:name="Context"><value>com.sun.star.sheet.SpreadsheetDocument</value></prop>
             </node>
