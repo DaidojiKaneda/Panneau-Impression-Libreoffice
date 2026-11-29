@@ -62,23 +62,23 @@ MARGINS = {  # text key, then cm: left, right, top, bottom
     "narrow": (N_("margins.narrow"), 0.64, 0.64, 1.91, 1.91),
     "custom": (N_("margins.custom"),),
 }
-CHOICES = {  # value, text key; the tooltip key is the text key + ".help"
-    "scope": [("active", N_("choice.scope.active")),
-              ("all", N_("choice.scope.all")),
-              ("selection", N_("choice.scope.selection"))],
-    "sides": [("one-sided", N_("choice.sides.one_sided")),
-              ("two-sided-long-edge", N_("choice.sides.long_edge")),
-              ("two-sided-short-edge", N_("choice.sides.short_edge"))],
-    "collate": [(True, N_("choice.collate.on")),
-                (False, N_("choice.collate.off"))],
-    "orientation": [(False, N_("choice.orientation.portrait")),
-                    (True, N_("choice.orientation.landscape"))],
-    "scaling": [("none", N_("choice.scaling.none")),
-                ("one", N_("choice.scaling.one")),
-                ("width", N_("choice.scaling.width")),
-                ("height", N_("choice.scaling.height")),
-                ("percent", N_("choice.scaling.percent")),
-                ("pages", N_("choice.scaling.pages"))],
+CHOICES = {  # value, text key, tooltip key (None: the tooltip is the same in all languages)
+    "scope": [("active", N_("choice.scope.active"), N_("choice.scope.active.help")),
+              ("all", N_("choice.scope.all"), N_("choice.scope.all.help")),
+              ("selection", N_("choice.scope.selection"), N_("choice.scope.selection.help"))],
+    "sides": [("one-sided", N_("choice.sides.one_sided"), N_("choice.sides.one_sided.help")),
+              ("two-sided-long-edge", N_("choice.sides.long_edge"), N_("choice.sides.long_edge.help")),
+              ("two-sided-short-edge", N_("choice.sides.short_edge"), N_("choice.sides.short_edge.help"))],
+    "collate": [(True, N_("choice.collate.on"), None),
+                (False, N_("choice.collate.off"), None)],
+    "orientation": [(False, N_("choice.orientation.portrait"), N_("choice.orientation.portrait.help")),
+                    (True, N_("choice.orientation.landscape"), N_("choice.orientation.landscape.help"))],
+    "scaling": [("none", N_("choice.scaling.none"), N_("choice.scaling.none.help")),
+                ("one", N_("choice.scaling.one"), N_("choice.scaling.one.help")),
+                ("width", N_("choice.scaling.width"), N_("choice.scaling.width.help")),
+                ("height", N_("choice.scaling.height"), N_("choice.scaling.height.help")),
+                ("percent", N_("choice.scaling.percent"), N_("choice.scaling.percent.help")),
+                ("pages", N_("choice.scaling.pages"), N_("choice.scaling.pages.help"))],
 }
 COLLATE_HELP = {True: "1;2;3   1;2;3   1;2;3", False: "1;1;1   2;2;2   3;3;3"}  # same in all languages
 
@@ -101,8 +101,8 @@ def margin_help(key):
 
 def choices():
     """Options of each list box as (value, text, tooltip), in the user's language."""
-    result = {name: [(value, t(key), COLLATE_HELP[value] if name == "collate" else t(f"{key}.help"))
-                     for value, key in options]
+    result = {name: [(value, t(key), t(help_key) if help_key else COLLATE_HELP[value])
+                     for value, key, help_key in options]
               for name, options in CHOICES.items()}
     result["paper"] = []
     for key, (name, width, height, _media) in PAPERS.items():
@@ -487,8 +487,9 @@ class Panel:
         listbox("orientation")
         listbox("paper")
         listbox("margins")
-        for key in ("left", "right", "top", "bottom"):
-            label(f"{key}_label", t(f"label.margin_{key}"))
+        for key, text_key in (("left", N_("label.margin_left")), ("right", N_("label.margin_right")),
+                              ("top", N_("label.margin_top")), ("bottom", N_("label.margin_bottom"))):
+            label(f"{key}_label", t(text_key))
             number(key, 0, 10, 0.1, 2)
             label(f"{key}_unit", "cm")
         listbox("scaling")
@@ -501,8 +502,10 @@ class Panel:
         number("fit_y", 0, 99, value=0)
         for name in ("fit_x", "fit_x_label", "fit_y", "fit_y_label"):
             self.model.getByName(name).HelpText = t("tooltip.fit_pages")
-        for name in ("center_h", "center_v", "grid", "headings", "header_footer"):
-            self.add("CheckBox", name, Label=t(f"check.{name}"), State=0)
+        for name, text_key in (("center_h", N_("check.center_h")), ("center_v", N_("check.center_v")),
+                               ("grid", N_("check.grid")), ("headings", N_("check.headings")),
+                               ("header_footer", N_("check.header_footer"))):
+            self.add("CheckBox", name, Label=t(text_key), State=0)
         button("apply", t("button.apply"), "apply", HelpText=t("tooltip.apply"))
         button("version", t("button.version", version=VERSION), "version", HelpText=t("tooltip.version"))
 

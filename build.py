@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Builds dist/CalcPrintPanel.oxt.
 
+- checks the translation files (check_translations.py) and stops on errors;
 - draws the toolbar icons;
 - fills templates/Addons.xcu and templates/description.xml with the texts of every language in
   extension/i18n/ and the version from VERSION in extension/python/print_panel.py;
@@ -10,10 +11,13 @@
 import json
 import pathlib
 import re
+import sys
 import zipfile
 from xml.sax.saxutils import escape
 
 from PIL import Image, ImageDraw
+
+import check_translations
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SOURCE = ROOT / "extension"
@@ -83,6 +87,8 @@ def fill(template, values, languages):
 
 
 def main():
+    if check_translations.main():
+        sys.exit("Fix the translation errors above.")
     icons = SOURCE / "icons"
     icons.mkdir(exist_ok=True)
     for kind in ("panel", "fit_width"):
