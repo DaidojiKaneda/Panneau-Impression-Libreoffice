@@ -129,6 +129,11 @@ gh release create vX.Y.Z dist/CalcPrintPanel.oxt --title "vX.Y.Z" --notes "..."
 
 `update.xml` must be on GitHub before the release, because it is what tells LibreOffice about the new version. GitHub may take a few minutes to show it.
 
+## Branches
+
+- `main`: this multilingual version, published in this repository's releases.
+- `upstream-i18n`: the same version adapted for the original repository (its identifier, update feed and package name), proposed to its author in [edufigueiroa/PainelImpressaoCalc#2](https://github.com/edufigueiroa/PainelImpressaoCalc/pull/2). Do not install it alongside this version.
+
 ## Credits
 
 This project is a multilingual fork of [PainelImpressaoCalc](https://github.com/edufigueiroa/PainelImpressaoCalc) by edufigueiroa, the original Brazilian Portuguese extension. Version 1.3.0 is the first multilingual version, based on the original 1.2.0.
