@@ -44,7 +44,7 @@ def tn(key, count, **values):
 
 
 def N_(key):
-    """Marks a text key used later through t(), so build.py finds it."""
+    """Marks a text key used later through t(), so check_translations.py finds it."""
     return key
 
 

@@ -120,8 +120,8 @@
   "error.print": "Não foi possível imprimir: {error}",
   "error.printer_refused": "A impressora recusou o trabalho.",
   "error.first_after_last": "A página inicial é maior que a final.",
-  "error.page_count.one": "O documento tem {count} página(s).",
-  "error.page_count.other": "O documento tem {count} página(s).",
+  "error.page_count.one": "O documento tem {count} página.",
+  "error.page_count.other": "O documento tem {count} páginas.",
   "error.updates": "Não foi possível consultar as atualizações. Confira a internet.",
   "update.available": "Há uma versão nova: {latest}.\nVersão instalada: {version}.\n\nAbrir o Gerenciador de extensões? Lá, clique em \"Verificar atualizações\" e depois em \"Instalar\"."
 }

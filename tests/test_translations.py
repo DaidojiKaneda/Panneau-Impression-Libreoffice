@@ -43,6 +43,11 @@ class FallbackTest(unittest.TestCase):
         self.assertEqual(translator.t("c"), "c")
 
 
+    def test_folder_found_without_libreoffice(self):
+        folder = pathlib.Path(i18n.i18n_folder(None, "unknown.extension")).resolve()
+        self.assertEqual(folder, pathlib.Path(I18N).resolve())
+
+
 class FormatTest(unittest.TestCase):
     def test_placeholders(self):
         self.assertEqual(i18n.Translator(I18N, "en").t("status.page", page=2, total=5), "Page 2 of 5")
@@ -93,6 +98,12 @@ class CheckerTest(unittest.TestCase):
     def test_wrong_placeholder_is_an_error(self):
         self.edit("fr", lambda t: t.update({"status.page": "Page {pag} sur {total}"}))
         self.assertTrue(any('"status.page"' in e for e in check_translations.check()[0]))
+
+    def test_placeholder_without_value_in_code_is_an_error(self):
+        self.edit("en", lambda t: t.update({"status.sent": "Sent to {printer} at {time}."}))
+        self.edit("fr", lambda t: t.update({"status.sent": "Envoyé à {printer} à {time}."}))
+        self.edit("pt-BR", lambda t: t.update({"status.sent": "Enviado para {printer} às {time}."}))
+        self.assertTrue(any('"status.sent" needs a value for [\'time\']' in e for e in check_translations.check()[0]))
 
     def test_missing_translation_is_a_warning(self):
         self.edit("fr", lambda t: t.pop("button.close"))

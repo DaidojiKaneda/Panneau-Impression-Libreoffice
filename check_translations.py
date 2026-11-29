@@ -5,12 +5,14 @@ Errors (the build stops):
 - a text key used in the code or the templates is missing from en.json (the reference file);
 - a key in en.json is used nowhere;
 - a translation does not have the same {placeholders} as the English text;
+- a t()/tn() call in the code does not give a value for each placeholder of its text;
 - a file is not valid JSON or its "_meta" entry is wrong.
 Warnings: a key missing from another language (English is shown instead) or unknown to en.json.
 
 Text keys are found in the code as t("key"), tn("key", n) (which needs key.one and key.other) and
 N_("key"), and in the templates as {{key}} or {{kind:key}}.
 """
+import ast
 import json
 import pathlib
 import re
@@ -40,6 +42,25 @@ def used_keys():
     return keys
 
 
+def calls_with_values():
+    """(file, line, key, names of the values given) for each t("key", ...) and tn("key", n, ...)."""
+    found = []
+    for path in CODE:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("t", "tn")
+                    and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):
+                names = {kw.arg for kw in node.keywords if kw.arg}
+                if any(kw.arg is None for kw in node.keywords):
+                    continue  # **values: cannot check
+                if node.func.id == "tn":
+                    names.add("count")
+                    keys = [f"{node.args[0].value}.one", f"{node.args[0].value}.other"]
+                else:
+                    keys = [node.args[0].value]
+                found += [(path.name, node.lineno, key, names) for key in keys]
+    return found
+
+
 def placeholders(text):
     return {field for _, field, _, _ in string.Formatter().parse(text) if field}
 
@@ -66,6 +87,10 @@ def check():
         errors.append(f"{REFERENCE}.json: missing key \"{key}\"")
     for key in sorted(reference.keys() - used):
         errors.append(f"{REFERENCE}.json: key \"{key}\" is not used")
+    for filename, line, key, names in calls_with_values():
+        missing = placeholders(reference.get(key, "")) - names
+        if missing:
+            errors.append(f"{filename}:{line}: \"{key}\" needs a value for {sorted(missing)}")
 
     for code, table in tables.items():
         if code == REFERENCE:

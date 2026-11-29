@@ -116,10 +116,21 @@ def ui_language(ctx):
 
 
 def i18n_folder(ctx, extension_id):
-    """Path of the extension's i18n/ folder."""
-    import uno  # only inside LibreOffice
-    provider = ctx.getValueByName("/singletons/com.sun.star.deployment.PackageInformationProvider")
-    return os.path.join(uno.fileUrlToSystemPath(provider.getPackageLocation(extension_id)), "i18n")
+    """Path of the extension's i18n/ folder.
+
+    Asks LibreOffice where the extension is installed; if that fails, uses the folder next to
+    this module (python/pythonpath/ -> i18n/)."""
+    try:
+        import uno  # only inside LibreOffice
+        provider = ctx.getValueByName("/singletons/com.sun.star.deployment.PackageInformationProvider")
+        location = provider.getPackageLocation(extension_id)
+        if location:
+            folder = os.path.join(uno.fileUrlToSystemPath(location), "i18n")
+            if os.path.isdir(folder):
+                return folder
+    except Exception:  # noqa: BLE001
+        pass
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, os.pardir, "i18n")
 
 
 def load(ctx, extension_id):
