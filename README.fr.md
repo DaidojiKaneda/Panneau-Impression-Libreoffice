@@ -76,10 +76,10 @@ Le bouton **Mises à jour**, en haut du panneau, recherche aussi les nouvelles v
 |---|---|---|
 | Ubuntu 24.04 | 24.2 | Version 1.3.0, dans les trois langues : installation, menus, boutons, aperçu et application à la feuille (test automatisé, sans imprimante physique) |
 | Fedora Linux (KDE) | 26.2 | Version 1.2.0 de l'extension d'origine : aperçu, impression, application à la feuille et mises à jour |
-| Windows | — | Pas encore testé |
+| Windows | — | Version 1.3.0 : fonctionne (testé par le mainteneur) |
 | macOS | — | Pas encore testé |
 
-Si vous l'utilisez sous Windows ou macOS, racontez le résultat dans les [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
+Si vous l'utilisez sous macOS, racontez le résultat dans les [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
 
 ## Ajouter une langue
 

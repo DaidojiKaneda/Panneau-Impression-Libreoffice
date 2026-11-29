@@ -76,10 +76,10 @@ O botão **Atualizações**, no alto do painel, também procura versões novas e
 |---|---|---|
 | Ubuntu 24.04 | 24.2 | Versão 1.3.0, nos três idiomas: instalação, menus, botões, prévia e aplicar na planilha (teste automático, sem impressora física) |
 | Fedora Linux (KDE) | 26.2 | Versão 1.2.0 da extensão original: prévia, impressão, aplicar na planilha e atualizações |
-| Windows | — | Ainda não testado |
+| Windows | — | Versão 1.3.0: funciona (testado pelo mantenedor) |
 | macOS | — | Ainda não testado |
 
-Se usar no Windows ou no macOS, conte o resultado em [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
+Se usar no macOS, conte o resultado em [Issues](https://github.com/DaidojiKaneda/Panneau-Impression-Libreoffice/issues).
 
 ## Adicionar um idioma
 
