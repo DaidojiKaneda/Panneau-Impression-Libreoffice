@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Gera os ícones e empacota a extensão em dist/PainelImpressaoCalc.oxt."""
+"""Draws the icons and packages the extension into dist/CalcPrintPanel.oxt."""
 import pathlib
 import zipfile
 
@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SOURCE = ROOT / "extension"
-OUTPUT = ROOT / "dist" / "PainelImpressaoCalc.oxt"
+OUTPUT = ROOT / "dist" / "CalcPrintPanel.oxt"
 INK = (37, 99, 235, 255)
 PAPER = (255, 255, 255, 255)
 LINE = (70, 78, 92, 255)
@@ -20,7 +20,7 @@ def draw_icon(kind, size):
     draw = ImageDraw.Draw(image)
     u = side / 16
     draw.rectangle((3 * u, 1 * u, 13 * u, 15 * u), fill=PAPER, outline=LINE, width=max(1, round(u * .8)))
-    if kind == "largura":
+    if kind == "fit_width":
         y = 8 * u
         draw.line((1 * u, y, 15 * u, y), fill=INK, width=round(u * 1.3))
         draw.polygon(((0, y), (3.2 * u, y - 2.4 * u), (3.2 * u, y + 2.4 * u)), fill=INK)
@@ -36,7 +36,7 @@ def draw_icon(kind, size):
 def main():
     icons = SOURCE / "icons"
     icons.mkdir(exist_ok=True)
-    for kind in ("painel", "largura"):
+    for kind in ("panel", "fit_width"):
         for size in (16, 26):
             draw_icon(kind, size).save(icons / f"{kind}_{size}.png")
     OUTPUT.parent.mkdir(exist_ok=True)

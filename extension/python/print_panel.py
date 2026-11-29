@@ -1,8 +1,8 @@
-"""Painel de impressão do LibreOffice Calc, no estilo do Excel.
+"""Excel-style print panel for LibreOffice Calc.
 
-Roda dentro do próprio LibreOffice, com as janelas dele, e funciona em Windows, macOS e Linux.
-A prévia vem de uma cópia oculta da planilha exportada para PDF; a página é convertida em imagem
-pelo Draw. A impressão usa o CUPS (lp) quando existe (Linux e macOS) e o LibreOffice no Windows.
+Runs inside LibreOffice itself, using its own windows, on Windows, macOS and Linux.
+The preview comes from a hidden copy of the spreadsheet exported to PDF; each page is turned into
+an image by Draw. Printing uses CUPS (lp) when available (Linux and macOS) and LibreOffice on Windows.
 """
 import os
 import shutil
@@ -18,11 +18,11 @@ from com.sun.star.awt import (XActionListener, XCallback, XItemListener, XTextLi
 from com.sun.star.beans import PropertyValue
 from com.sun.star.document import XDocumentEventListener
 
-VERSION = "1.2.0"
-EXTENSION_ID = "local.painelimpressao.calc"
-UPDATE_FEED = "https://raw.githubusercontent.com/edufigueiroa/PainelImpressaoCalc/main/update.xml"
+VERSION = "2.0.0"
+EXTENSION_ID = "io.github.daidojikaneda.calcprintpanel"
+UPDATE_FEED = "https://raw.githubusercontent.com/DaidojiKaneda/Panneau-Impression-Libreoffice/main/update.xml"
 
-PAPERS = {  # 1/100 mm; o último item é o nome do papel no CUPS
+PAPERS = {  # 1/100 mm; the last item is the CUPS media name
     "A4": ("A4", "21 x 29,7 cm", 21000, 29700, "A4"),
     "A3": ("A3", "29,7 x 42 cm", 29700, 42000, "A3"),
     "A5": ("A5", "14,8 x 21 cm", 14800, 21000, "A5"),
@@ -30,7 +30,7 @@ PAPERS = {  # 1/100 mm; o último item é o nome do papel no CUPS
     "Legal": ("Legal", "21,59 x 35,56 cm", 21590, 35560, "Legal"),
     "Oficio": ("Ofício", "21,6 x 33 cm", 21600, 33000, "Oficio"),
 }
-MARGINS = {  # cm: esquerda, direita, superior, inferior
+MARGINS = {  # cm: left, right, top, bottom
     "normal": ("Margens normais", "Esq. e dir. 1,78 cm · sup. e inf. 1,91 cm", 1.78, 1.78, 1.91, 1.91),
     "wide": ("Margens largas", "2,54 cm em todos os lados", 2.54, 2.54, 2.54, 2.54),
     "narrow": ("Margens estreitas", "Esq. e dir. 0,64 cm · sup. e inf. 1,91 cm", 0.64, 0.64, 1.91, 1.91),
@@ -57,16 +57,16 @@ CHOICES = {
                 ("pages", "Ajustar a páginas", "Número de páginas de largura e altura")],
 }
 
-WIDTH, HEIGHT = 560, 372      # tamanho inicial da janela, em unidades do LibreOffice (APPFONT)
-LEFT_X, LEFT_W = 8, 176       # coluna das configurações
+WIDTH, HEIGHT = 560, 372      # initial window size, in LibreOffice units (APPFONT)
+LEFT_X, LEFT_W = 8, 176       # settings column
 PREVIEW_X = LEFT_X + LEFT_W + 10
-BAR_H = 16                    # barra de páginas abaixo da prévia
+BAR_H = 16                    # page bar below the preview
 GAP = 3
 
-_panels = {}                  # um painel aberto por documento
+_panels = {}                  # one open panel per document
 
 
-# ---------------------------------------------------------------- utilidades
+# ---------------------------------------------------------------- utilities
 
 def prop(name, value):
     item = PropertyValue()
@@ -76,7 +76,7 @@ def prop(name, value):
 
 
 def clean_env(keep_locale=False):
-    """Ambiente para programas externos, sem as variáveis internas do LibreOffice."""
+    """Environment for external programs, without LibreOffice's internal variables."""
     env = dict(os.environ)
     for key in ("LD_LIBRARY_PATH", "PYTHONHOME", "PYTHONPATH", "URE_BOOTSTRAP", "UNO_PATH",
                 "QT_PLUGIN_PATH", "SAL_USE_VCLPLUGIN", "DYLD_LIBRARY_PATH"):
@@ -87,7 +87,7 @@ def clean_env(keep_locale=False):
 
 
 def tool(name):
-    """Caminho de um comando do CUPS (lp, lpstat, lpoptions). No Windows não existe."""
+    """Path of a CUPS command (lp, lpstat, lpoptions). Does not exist on Windows."""
     if sys.platform.startswith("win"):
         return None
     found = shutil.which(name)
@@ -108,7 +108,7 @@ def run(*args):
 
 
 def list_printers(ctx):
-    """Lista (nome, estado) das impressoras e a padrão. Usa o CUPS se houver, senão o LibreOffice."""
+    """List of (name, state) printers and the default one. Uses CUPS if present, else LibreOffice."""
     lpstat = tool("lpstat")
     if lpstat:
         line = run(lpstat, "-d")
@@ -127,7 +127,7 @@ def list_printers(ctx):
     names = list(server.getPrinterNames())
     try:
         default = server.getDefaultPrinterName()
-    except Exception:  # noqa: BLE001 - versões antigas não têm este método
+    except Exception:  # noqa: BLE001 - older versions lack this method
         default = names[0] if names else ""
     names.sort(key=lambda n: (n != default, n.lower()))
     return [(n, "") for n in names], default
@@ -144,7 +144,7 @@ def printer_supports_duplex(name):
 
 
 def open_printer_settings():
-    """Abre as configurações de impressoras do sistema."""
+    """Opens the system printer settings."""
     try:
         if sys.platform.startswith("win"):
             os.startfile("ms-settings:printers")  # noqa: S606
@@ -167,10 +167,10 @@ def version_tuple(text):
     return tuple(int(p) for p in str(text).lstrip("v").split(".") if p.isdigit())
 
 
-# ---------------------------------------------------------------- estilos de página
+# ---------------------------------------------------------------- page styles
 
 def own_page_style(doc, sheet):
-    """Devolve um estilo exclusivo da aba, para não alterar as outras abas."""
+    """Returns a page style owned by this sheet only, so other sheets are not changed."""
     family = doc.StyleFamilies.getByName("PageStyles")
     name = sheet.PageStyle
     sheets = doc.Sheets
@@ -265,10 +265,10 @@ def read_settings(style):
     }
 
 
-# ---------------------------------------------------------------- ouvintes UNO
+# ---------------------------------------------------------------- UNO listeners
 
 class Callback(unohelper.Base, XCallback):
-    """Executa uma função na linha principal do LibreOffice."""
+    """Runs a function on the LibreOffice main thread."""
     def __init__(self, fn):
         self.fn = fn
 
@@ -277,7 +277,7 @@ class Callback(unohelper.Base, XCallback):
 
 
 class DocumentWatcher(unohelper.Base, XDocumentEventListener):
-    """Fecha o painel quando a planilha é fechada."""
+    """Closes the panel when the spreadsheet is closed."""
     def __init__(self, panel):
         self.panel = panel
 
@@ -328,7 +328,7 @@ class Listener(unohelper.Base, XActionListener, XItemListener, XTextListener,
     def disposing(self, _event): pass
 
 
-# ---------------------------------------------------------------- painel
+# ---------------------------------------------------------------- panel
 
 class Panel:
     def __init__(self, ctx, doc):
@@ -339,7 +339,7 @@ class Panel:
         self.desktop = self.smgr.createInstanceWithContext("com.sun.star.frame.Desktop", ctx)
         self.toolkit = self.smgr.createInstanceWithContext("com.sun.star.awt.Toolkit", ctx)
         self.async_call = self.smgr.createInstanceWithContext("com.sun.star.awt.AsyncCallback", ctx)
-        self.work = tempfile.mkdtemp(prefix="painel-impressao-")
+        self.work = tempfile.mkdtemp(prefix="print-panel-")
         self.listener = Listener(self)
         self.watcher = DocumentWatcher(self)
         self.copy = self.pdf_doc = None
@@ -359,10 +359,10 @@ class Panel:
         self.dialog = None
         self.cups = bool(tool("lp"))
 
-    # ---- linha principal
+    # ---- main thread
 
     def later(self, fn):
-        """Agenda fn na linha principal (seguro a partir de outras threads)."""
+        """Schedules fn on the main thread (safe from other threads)."""
         if not self.closed:
             self.async_call.addCallback(Callback(fn), None)
 
@@ -374,7 +374,7 @@ class Panel:
                                             buttons, "Painel de impressão", text)
         return box.execute()
 
-    # ---- montagem da janela
+    # ---- window construction
 
     def add(self, kind, name, **props):
         model = self.model.createInstance(f"com.sun.star.awt.UnoControl{kind}Model")
@@ -486,7 +486,7 @@ class Panel:
         model.PositionX, model.PositionY, model.Width, model.Height = int(x), int(y), int(w), int(h)
 
     def layout_left(self):
-        """Empilha as linhas da coluna esquerda, pulando as que estão ocultas."""
+        """Stacks the rows of the left column, skipping hidden ones."""
         W = LEFT_W
         margin_custom = self.values.get("margins") == "custom"
         scaling = self.values.get("scaling")
@@ -531,7 +531,7 @@ class Panel:
                 y += height + GAP
 
     def relayout(self):
-        """Ajusta a prévia e a barra inferior ao tamanho atual da janela."""
+        """Fits the preview and the bottom bar to the current window size."""
         width, height = self.model.Width, self.model.Height
         if self.dialog is not None and self.dialog.getPeer():
             size = self.dialog.getPosSize()
@@ -551,7 +551,7 @@ class Panel:
         if self.page_count and self.dialog is not None and self.dialog.getPeer():
             self.schedule_page()
 
-    # ---- valores dos controles
+    # ---- control values
 
     def ctl(self, name):
         return self.dialog.getControl(name)
@@ -600,7 +600,7 @@ class Panel:
         if on:
             self.model.getByName("print").Enabled = bool(self.values.get("printer"))
 
-    # ---- ciclo de vida
+    # ---- life cycle
 
     def open(self):
         self.build()
@@ -681,7 +681,7 @@ class Panel:
         except Exception:  # noqa: BLE001
             self.dialog.setFocus()
 
-    # ---- impressoras
+    # ---- printers
 
     def load_printers(self):
         printers, default = list_printers(self.ctx)
@@ -705,7 +705,7 @@ class Panel:
         if not self.cups:
             self.model.getByName("sides").HelpText = "Frente e verso: use as preferências da impressora no sistema"
 
-    # ---- eventos
+    # ---- events
 
     def on_action(self, command):
         if command == "close":
@@ -746,7 +746,7 @@ class Panel:
             if name in ("margins", "scaling"):
                 self.layout_left()
             if name in ("sides", "collate"):
-                return  # não muda a prévia
+                return  # does not change the preview
         self.schedule()
 
     def schedule(self):
@@ -771,7 +771,7 @@ class Panel:
             self.set_status("Falhou")
             self.message(str(error), "warningbox")
 
-    # ---- planilha e prévia
+    # ---- spreadsheet and preview
 
     def capture_selection(self):
         self.selection = []
@@ -788,7 +788,7 @@ class Panel:
                 self.copy.close(True)
             except Exception:  # noqa: BLE001
                 pass
-        source = os.path.join(self.work, "copia.ods")
+        source = os.path.join(self.work, "copy.ods")
         self.doc.storeToURL(uno.systemPathToFileUrl(source), (prop("FilterName", "calc8"),))
         self.copy = self.desktop.loadComponentFromURL(
             uno.systemPathToFileUrl(source), "_blank", 0,
@@ -835,7 +835,7 @@ class Panel:
 
     def new_file(self, extension):
         self.counter += 1
-        path = os.path.join(self.work, f"previa_{self.counter}.{extension}")
+        path = os.path.join(self.work, f"preview_{self.counter}.{extension}")
         self.files.append(path)
         while len(self.files) > 6:
             try:
@@ -845,7 +845,7 @@ class Panel:
         return path
 
     def render(self, s):
-        """Gera o PDF da cópia com os ajustes e abre no Draw para virar imagem."""
+        """Exports the copy to PDF with the settings and opens it in Draw to make images."""
         sheets = self.copy.Sheets
         if s["scope"] == "all":
             names = {sheets.getByIndex(i).PageStyle for i in range(sheets.Count)}
@@ -923,7 +923,7 @@ class Panel:
             apply_settings(own_page_style(self.doc, sheets.getByName(self.active_sheet)), s)
         self.doc.setModified(True)
 
-    # ---- impressão
+    # ---- printing
 
     def page_range(self):
         def parse(name):
@@ -977,14 +977,14 @@ class Panel:
             raise RuntimeError(result.stderr.strip() or "A impressora recusou o trabalho.")
 
     def print_office(self, printer, copies, collate, pages):
-        """Imprime o PDF da prévia pelo próprio LibreOffice (Windows ou sem CUPS)."""
+        """Prints the preview PDF through LibreOffice itself (Windows, or no CUPS)."""
         self.pdf_doc.setPrinter((prop("Name", printer),))
         options = [prop("CopyCount", copies), prop("Collate", collate), prop("Wait", True)]
         if pages:
             options.append(prop("Pages", pages))
         self.pdf_doc.print(tuple(options))
 
-    # ---- atualizações
+    # ---- updates
 
     def check_updates(self):
         self.model.getByName("version").Enabled = False
@@ -1019,18 +1019,18 @@ class Panel:
             answer = self.message(
                 f"Há uma versão nova: {latest}.\nVersão instalada: {VERSION}.\n\n"
                 "Abrir o Gerenciador de extensões? Lá, clique em \"Verificar atualizações\" e depois em "
-                "\"Instalar\".", "querybox", 3)  # 3 = Sim/Não
-            if answer == 2:  # Sim
+                "\"Instalar\".", "querybox", 3)  # 3 = Yes/No
+            if answer == 2:  # Yes
                 frame = self.doc.CurrentController.Frame
                 helper = self.smgr.createInstanceWithContext("com.sun.star.frame.DispatchHelper", self.ctx)
                 helper.executeDispatch(frame, ".uno:ExtensionManager", "", 0, ())
 
 
-# ---------------------------------------------------------------- comandos do menu e da barra
+# ---------------------------------------------------------------- menu and toolbar commands
 
-def ajustar_largura(*_args):
-    """Faz todas as colunas da aba atual caberem na largura de uma página."""
-    doc = XSCRIPTCONTEXT.getDocument()  # noqa: F821 - fornecido pelo LibreOffice
+def fit_columns_to_width(*_args):
+    """Makes all columns of the current sheet fit the width of one page."""
+    doc = XSCRIPTCONTEXT.getDocument()  # noqa: F821 - provided by LibreOffice
     if not doc.supportsService("com.sun.star.sheet.SpreadsheetDocument"):
         return
     controller = doc.CurrentController
@@ -1049,8 +1049,8 @@ def ajustar_largura(*_args):
         pass
 
 
-def abrir_painel(*_args):
-    """Abre o painel de impressão com prévia em tempo real."""
+def open_panel(*_args):
+    """Opens the print panel with a live preview."""
     ctx = XSCRIPTCONTEXT.getComponentContext()  # noqa: F821
     doc = XSCRIPTCONTEXT.getDocument()  # noqa: F821
     if not doc.supportsService("com.sun.star.sheet.SpreadsheetDocument"):
@@ -1068,4 +1068,4 @@ def abrir_painel(*_args):
         raise
 
 
-g_exportedScripts = (ajustar_largura, abrir_painel)
+g_exportedScripts = (fit_columns_to_width, open_panel)
