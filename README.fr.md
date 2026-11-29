@@ -74,7 +74,7 @@ Le bouton **Mises à jour**, en haut du panneau, recherche aussi les nouvelles v
 
 | Système | LibreOffice | État |
 |---|---|---|
-| Ubuntu 24.04 | 24.2 | Version 2.0.0, dans les trois langues : installation, menus, boutons, aperçu et application à la feuille (test automatisé, sans imprimante physique) |
+| Ubuntu 24.04 | 24.2 | Version 1.2.1, dans les trois langues : installation, menus, boutons, aperçu et application à la feuille (test automatisé, sans imprimante physique) |
 | Fedora Linux (KDE) | 26.2 | Version 1.2.0 de l'extension d'origine : aperçu, impression, application à la feuille et mises à jour |
 | Windows | — | Pas encore testé |
 | macOS | — | Pas encore testé |
